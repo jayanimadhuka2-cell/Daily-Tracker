@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DailyFlow AI - ආදායම්, වියදම්, වැඩ සහ AI Assistant</title>
+  <title>DailyFlow AI - දෛනික, සතිපතා සහ මාසික ආදායම්, වියදම් සහ වැඩ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' }
@@ -31,28 +31,24 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Enable Reminder Notification Button -->
         <button onclick="enableReminders()" id="reminderBtn" title="Enable Alerts"
           class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-300 dark:border-amber-700 px-2 py-1.5 rounded-lg transition flex items-center gap-1 font-semibold">
           <span>🔔</span>
           <span id="reminderBtnText" class="hidden sm:inline">Alerts</span>
         </button>
 
-        <!-- AI Key Setup Button -->
         <button onclick="openApiModal()" title="Set Gemini API Key"
           class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 px-2 py-1.5 rounded-lg transition flex items-center gap-1 font-semibold">
           <span>🔑</span>
           <span class="hidden sm:inline">AI Key</span>
         </button>
 
-        <!-- Theme Toggle -->
         <button onclick="toggleTheme()" id="themeToggleBtn" title="Switch Theme"
           class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
           <i data-lucide="moon" class="w-4 h-4"></i>
         </button>
 
-        <!-- Reset -->
-        <button onclick="resetTodayData()" class="text-[11px] sm:text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-2 py-1.5 rounded-lg transition">
+        <button onclick="resetAllData()" class="text-[11px] sm:text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-2 py-1.5 rounded-lg transition">
           Reset
         </button>
       </div>
@@ -67,7 +63,7 @@
         <button onclick="closeApiModal()" class="text-slate-400 hover:text-slate-600 font-bold p-1">✕</button>
       </div>
       <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-        AI Assistant සහ Routine Planner ක්‍රියාත්මක කිරීමට ඔබගේ නොමිලේ ලබාගත් Gemini API Key එක පහතින් Paste කරන්න. මෙය ඔබගේ Browser එකේ පමණක් ආරක්ෂිතව Save වේ.
+        AI Assistant සහ Routine Planner ක්‍රියාත්මක කිරීමට ඔබගේ නොමිලේ ලබාගත් Gemini API Key එක පහතින් Paste කරන්න.
       </p>
       <input type="password" id="geminiKeyInput" placeholder="AIzaSy..."
         class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500" />
@@ -82,20 +78,19 @@
     </div>
   </div>
 
-  <!-- Floating AI Assistant Button (Mobile Friendly) -->
+  <!-- Floating AI Assistant Button -->
   <button onclick="toggleChatDrawer()"
     class="fixed bottom-4 right-4 z-30 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white px-4 py-3 rounded-full shadow-xl flex items-center gap-2 font-semibold text-sm transition">
     <span>✨</span>
     <span>AI Assistant</span>
   </button>
 
-  <!-- AI Chatbot & Routine Planner Drawer (Full Responsive on Mobile) -->
+  <!-- AI Chatbot Drawer -->
   <div id="aiChatDrawer" class="hidden fixed inset-x-3 bottom-20 sm:inset-x-auto sm:right-5 sm:w-[400px] z-40 h-[70vh] sm:h-[500px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-    <!-- Chat Header -->
     <div class="bg-indigo-600 text-white px-4 py-3 flex items-center justify-between shrink-0">
       <div>
         <h4 class="font-bold text-sm flex items-center gap-1.5">✨ DailyFlow AI Coach</h4>
-        <p class="text-[11px] text-indigo-200">Routine Planner & Knowledge Helper</p>
+        <p class="text-[11px] text-indigo-200">Routine Planner & Finance Advisor</p>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="openApiModal()" title="Change API Key" class="text-xs bg-indigo-700 hover:bg-indigo-800 px-2.5 py-1 rounded-md">🔑</button>
@@ -103,15 +98,14 @@
       </div>
     </div>
 
-    <!-- Quick Suggestion Chips -->
     <div class="p-2 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto shrink-0">
       <button onclick="sendQuickPrompt('මගේ අද තියෙන වැඩ ටික බලලා මට හොඳ Time Schedule (Routine) එකක් හදලා දෙන්න.')"
         class="text-[11px] whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded-full hover:border-indigo-500 transition">
         📅 Routine හදන්න
       </button>
-      <button onclick="sendQuickPrompt('මගේ අද ආදායම් සහ වියදම් විශ්ලේෂණය කරලා මුදල් ඉතිරි කරගන්න උපදෙස් දෙන්න.')"
+      <button onclick="sendQuickPrompt('දැන් තෝරාගෙන තියෙන කාල පරාසයේ (Period) මගේ ආදායම් සහ වියදම් විශ්ලේෂණය කරලා මුදල් ඉතිරි කරගන්න උපදෙස් දෙන්න.')"
         class="text-[11px] whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded-full hover:border-indigo-500 transition">
-        💰 වියදම් උපදෙස්
+        💰 වියදම් විශ්ලේෂණය
       </button>
       <button onclick="sendQuickPrompt('ඵලදායීව (Productive) පාඩම් කරන්න සහ වැඩ කරන්න හොඳ ක්‍රම 3ක් කියන්න.')"
         class="text-[11px] whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded-full hover:border-indigo-500 transition">
@@ -119,15 +113,13 @@
       </button>
     </div>
 
-    <!-- Chat Messages Area -->
     <div id="chatMessages" class="flex-1 p-3.5 overflow-y-auto space-y-3 text-sm">
       <div class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 p-3 rounded-2xl rounded-tl-none text-xs leading-relaxed">
         ආයුබෝවන්! 👋 මම ඔබේ <b>DailyFlow AI Assistant</b>. <br><br>
-        ඔබට නොදන්නා ඕනෑම දෙයක් අහන්නත්, ඔබේ වැඩ වලට ගැළපෙන <b>Daily Routine</b> එකක් හදාගන්නත්, වියදම් ගැන උපදෙස් ගන්නත් මට පුළුවන්.
+        ඔබට <b>අද, මේ සතිය, හෝ මේ මාසය</b> තෝරාගෙන මූල්‍ය උපදෙස් ගන්නත්, Routine එකක් හදාගන්නත්, ඕනෑම ප්‍රශ්නයක් අහන්නත් පුළුවන්.
       </div>
     </div>
 
-    <!-- Chat Input -->
     <form id="aiChatForm" class="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2 shrink-0">
       <input type="text" id="aiUserInput" placeholder="ඕනෑම දෙයක් අහන්න..." required
         class="flex-1 min-w-0 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-indigo-500" />
@@ -137,7 +129,7 @@
     </form>
   </div>
 
-  <!-- Floating Reminder Alert Banner (Mobile Responsive) -->
+  <!-- Floating Reminder Alert Banner -->
   <div id="reminderModal" class="hidden fixed inset-x-3 bottom-20 sm:inset-x-auto sm:left-5 sm:max-w-sm z-50 bg-indigo-600 text-white p-4 rounded-2xl shadow-2xl border border-indigo-400">
     <div class="flex items-start justify-between gap-3">
       <div>
@@ -159,25 +151,49 @@
 
   <!-- Main Dashboard -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-4 sm:space-y-5">
-    <!-- Summary Cards (1 col on very small phones, 3 cols on wider screens) -->
+
+    <!-- NEW: Time Period Filter Bar (Today / Week / Month / All) -->
+    <section class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2.5 sm:px-4 shadow-sm">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">📊 කාල පරාසය:</span>
+        <span id="periodSubtitle" class="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">අද දවස (Today)</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1 w-full sm:w-auto bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+        <button id="periodBtn-today" onclick="setTimePeriod('today')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold transition">
+          අද
+        </button>
+        <button id="periodBtn-week" onclick="setTimePeriod('week')" class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 font-medium transition">
+          සතිය
+        </button>
+        <button id="periodBtn-month" onclick="setTimePeriod('month')" class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 font-medium transition">
+          මාසය
+        </button>
+        <button id="periodBtn-all" onclick="setTimePeriod('all')" class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 font-medium transition">
+          සියල්ල
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Cards -->
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-4 flex items-center justify-between shadow-sm">
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">ආදායම (Income)</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="incomeLabel">අද ආදායම (Income)</p>
           <h2 class="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5" id="totalIncome">Rs. 0</h2>
         </div>
         <span class="text-emerald-500 bg-emerald-500/10 p-2 rounded-lg text-sm">📈</span>
       </div>
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-4 flex items-center justify-between shadow-sm">
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">වියදම (Expense)</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="expenseLabel">අද වියදම (Expense)</p>
           <h2 class="text-lg sm:text-xl font-bold text-rose-600 dark:text-rose-400 mt-0.5" id="totalExpense">Rs. 0</h2>
         </div>
         <span class="text-rose-500 bg-rose-500/10 p-2 rounded-lg text-sm">📉</span>
       </div>
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-4 flex items-center justify-between shadow-sm">
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">ඉතිරිය (Balance)</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="balanceLabel">අද ඉතිරිය (Balance)</p>
           <h2 class="text-lg sm:text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-0.5" id="netBalance">Rs. 0</h2>
         </div>
         <span class="text-indigo-500 bg-indigo-500/10 p-2 rounded-lg text-sm">💰</span>
@@ -185,11 +201,11 @@
     </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-      <!-- Tasks Column (First on Mobile, Right on Desktop) -->
+      <!-- Tasks Column -->
       <div class="lg:col-span-5 lg:order-2">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
           <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-base">දවසේ වැඩ (Today's Tasks)</h3>
+            <h3 class="font-semibold text-base" id="tasksHeaderTitle">දවසේ වැඩ (Today's Tasks)</h3>
             <span id="taskCounter" class="text-xs bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 px-2.5 py-0.5 rounded-full font-semibold">0 / 0</span>
           </div>
 
@@ -197,7 +213,6 @@
             <div id="taskProgressBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
           </div>
 
-          <!-- Responsive Task Form (2 rows on mobile so Add button never overflows!) -->
           <form id="taskForm" class="space-y-2">
             <input type="text" id="taskTitle" placeholder="අලුත් වැඩක් ලියන්න..." required
               class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500" />
@@ -226,16 +241,16 @@
       <div class="lg:col-span-7 lg:order-1 space-y-4 sm:space-y-5">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="font-semibold text-base">විශ්ලේෂණය (Pie Chart)</h3>
+            <h3 class="font-semibold text-base" id="chartHeaderTitle">විශ්ලේෂණය (Pie Chart)</h3>
             <div class="flex bg-slate-100 dark:bg-slate-950 p-1 rounded-lg border border-slate-200 dark:border-slate-800 text-[11px] sm:text-xs">
               <button id="btnModeRatio" onclick="switchChartMode('ratio')" class="px-2 sm:px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400">සමස්ත (All)</button>
               <button id="btnModeExpense" onclick="switchChartMode('expense')" class="px-2 sm:px-2.5 py-1 rounded-md bg-indigo-600 text-white font-medium">වියදම්</button>
               <button id="btnModeIncome" onclick="switchChartMode('income')" class="px-2 sm:px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400">ආදායම්</button>
             </div>
           </div>
-          <div class="relative h-64 sm:h-64 flex items-center justify-center">
+          <div class="relative h-64 flex items-center justify-center">
             <canvas id="financeChart"></canvas>
-            <p id="emptyChartMsg" class="hidden text-xs sm:text-sm text-slate-400 absolute text-center px-4">මෙම කොටසට අදාළ දත්ත තවම ඇතුළත් කර නැත</p>
+            <p id="emptyChartMsg" class="hidden text-xs sm:text-sm text-slate-400 absolute text-center px-4">මෙම කාල පරාසයට අදාළ දත්ත තවම ඇතුළත් කර නැත</p>
           </div>
         </div>
 
@@ -247,14 +262,20 @@
               <option value="income">ආදායමක් (+)</option>
             </select>
             <select id="txCategory" class="sm:col-span-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm"></select>
-            <input type="text" id="txTitle" placeholder="විස්තරය" required class="sm:col-span-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm" />
-            <input type="number" id="txAmount" placeholder="මුදල (Rs)" min="1" step="any" required class="sm:col-span-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm" />
-            <button type="submit" class="sm:col-span-12 bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-xl text-sm shadow-sm">+ සටහන් කරන්න</button>
+            <input type="text" id="txTitle" placeholder="විස්තරය" required class="sm:col-span-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm" />
+            <input type="number" id="txAmount" placeholder="මුදල (Rs)" min="1" step="any" required class="sm:col-span-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm" />
+            <div class="sm:col-span-12 flex flex-col sm:flex-row gap-2">
+              <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 text-xs">
+                <span class="text-slate-500">දිනය:</span>
+                <input type="date" id="txDate" class="bg-transparent text-slate-700 dark:text-slate-300 focus:outline-none" />
+              </div>
+              <button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-xl text-sm shadow-sm">+ සටහන් කරන්න</button>
+            </div>
           </form>
 
           <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">අද ගනුදෙනු</h4>
-            <ul id="transactionList" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></ul>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5" id="txHistoryTitle">අද ගනුදෙනු</h4>
+            <ul id="transactionList" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></ul>
           </div>
         </div>
       </div>
@@ -262,15 +283,85 @@
   </main>
 
   <script>
+    // Helper to get Local YYYY-MM-DD
+    function getTodayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      const localDate = new Date(d.getTime() - (offset * 60 * 1000));
+      return localDate.toISOString().split('T')[0];
+    }
+
+    const todayStr = getTodayISO();
     const dateOptions = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
     document.getElementById('currentDateDisplay').textContent = new Date().toLocaleDateString('en-US', dateOptions);
+    document.getElementById('txDate').value = todayStr;
 
-    let transactions = JSON.parse(localStorage.getItem('daily_transactions')) || [];
-    let tasks = JSON.parse(localStorage.getItem('daily_tasks')) || [];
+    // Load & migrate old records without date to todayStr
+    let transactions = (JSON.parse(localStorage.getItem('daily_transactions')) || []).map(t => ({
+      ...t,
+      date: t.date || todayStr
+    }));
+    let tasks = (JSON.parse(localStorage.getItem('daily_tasks')) || []).map(t => ({
+      ...t,
+      date: t.date || todayStr
+    }));
+
     let geminiApiKey = localStorage.getItem('gemini_api_key') || '';
     let chartMode = 'expense';
+    let currentPeriod = 'today'; // 'today' | 'week' | 'month' | 'all'
     let financeChart = null;
     let activeReminderTaskId = null;
+
+    // -------------------- DATE FILTERING LOGIC --------------------
+    function isDateInPeriod(dateStr, period) {
+      if (period === 'all') return true;
+      const today = getTodayISO();
+      if (period === 'today') return dateStr === today;
+
+      const itemDate = new Date(dateStr + 'T00:00:00');
+      const nowDate = new Date(today + 'T00:00:00');
+
+      if (period === 'week') {
+        const sevenDaysAgo = new Date(nowDate);
+        sevenDaysAgo.setDate(nowDate.getDate() - 6);
+        return itemDate >= sevenDaysAgo && itemDate <= nowDate;
+      }
+
+      if (period === 'month') {
+        return dateStr.slice(0, 7) === today.slice(0, 7); // Matches YYYY-MM
+      }
+
+      return true;
+    }
+
+    function setTimePeriod(period) {
+      currentPeriod = period;
+      const periods = ['today', 'week', 'month', 'all'];
+      periods.forEach(p => {
+        const btn = document.getElementById(`periodBtn-${p}`);
+        btn.className = (p === period)
+          ? 'px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold transition'
+          : 'px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 font-medium transition';
+      });
+
+      const labelsMap = {
+        today: { sub: 'අද දවස (Today)', inc: 'අද ආදායම', exp: 'අද වියදම', bal: 'අද ඉතිරිය', tx: 'අද ගනුදෙනු', tsk: 'දවසේ වැඩ (Today)' },
+        week: { sub: 'පසුගිය දින 7 (This Week)', inc: 'සතියේ ආදායම', exp: 'සතියේ වියදම', bal: 'සතියේ ඉතිරිය', tx: 'සතියේ ගනුදෙනු', tsk: 'සතියේ වැඩ (Week)' },
+        month: { sub: 'මෙම මාසය (This Month)', inc: 'මාසයේ ආදායම', exp: 'මාසයේ වියදම', bal: 'මාසයේ ඉතිරිය', tx: 'මාසයේ ගනුදෙනු', tsk: 'මාසයේ වැඩ (Month)' },
+        all: { sub: 'සියලුම දත්ත (All Time)', inc: 'මුළු ආදායම', exp: 'මුළු වියදම', bal: 'මුළු ඉතිරිය', tx: 'සියලුම ගනුදෙනු', tsk: 'සියලුම වැඩ (All)' }
+      };
+
+      const lbl = labelsMap[period];
+      document.getElementById('periodSubtitle').textContent = lbl.sub;
+      document.getElementById('incomeLabel').textContent = lbl.inc;
+      document.getElementById('expenseLabel').textContent = lbl.exp;
+      document.getElementById('balanceLabel').textContent = lbl.bal;
+      document.getElementById('txHistoryTitle').textContent = lbl.tx;
+      document.getElementById('tasksHeaderTitle').textContent = lbl.tsk;
+
+      renderFinance();
+      renderTasks();
+    }
 
     // -------------------- GEMINI AI ASSISTANT LOGIC --------------------
     function openApiModal() {
@@ -309,11 +400,10 @@
         .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
         .replace(/\n/g, '<br>');
 
-      if (sender === 'user') {
-        div.className = 'bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none text-xs ml-8 leading-relaxed';
-      } else {
-        div.className = 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 p-3 rounded-2xl rounded-tl-none text-xs mr-6 leading-relaxed';
-      }
+      div.className = (sender === 'user')
+        ? 'bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none text-xs ml-8 leading-relaxed'
+        : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 p-3 rounded-2xl rounded-tl-none text-xs mr-6 leading-relaxed';
+
       div.innerHTML = formattedText;
       container.appendChild(div);
       container.scrollTop = container.scrollHeight;
@@ -340,34 +430,36 @@
       inputEl.value = '';
       const loadingBubble = appendChatMessage('ai', '⏳ සිතමින් පවතී...');
 
-      const totalInc = transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
-      const totalExp = transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
-      const taskSummary = tasks.map(t => `- ${t.title} (${t.completed ? 'Done' : 'Pending'}, Priority: ${t.priority}${t.time ? ', Time: ' + t.time : ''})`).join('\n');
-      const txSummary = transactions.slice(0, 10).map(t => `- ${t.type}: ${t.title} [${t.category}] Rs.${t.amount}`).join('\n');
+      const filteredTx = transactions.filter(t => isDateInPeriod(t.date, currentPeriod));
+      const filteredTasks = tasks.filter(t => isDateInPeriod(t.date, currentPeriod));
 
-      const systemContext = `You are DailyFlow AI, a helpful personal productivity, daily routine planner, and general knowledge assistant for a user in Sri Lanka. Reply clearly and concisely in the same language the user asks (Sinhala, Singlish, or English).
-Current User Dashboard Data:
-- Total Income: Rs. ${totalInc}, Total Expense: Rs. ${totalExp}, Net Balance: Rs. ${totalInc - totalExp}
-- Today's Tasks:
-${taskSummary || 'No tasks added yet.'}
-- Recent Transactions:
-${txSummary || 'No transactions added yet.'}
-If the user asks for a routine, create a practical time-blocked schedule using their pending tasks. If they ask a general knowledge or study question, explain it clearly.`;
+      const totalInc = filteredTx.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const totalExp = filteredTx.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+      const taskSummary = filteredTasks.map(t => `- [${t.date}] ${t.title} (${t.completed ? 'Done' : 'Pending'}, Priority: ${t.priority}${t.time ? ', Time: ' + t.time : ''})`).join('\n');
+      const txSummary = filteredTx.slice(0, 15).map(t => `- [${t.date}] ${t.type}: ${t.title} [${t.category}] Rs.${t.amount}`).join('\n');
+
+      const systemContext = `You are DailyFlow AI, a helpful personal productivity, daily routine planner, and finance advisor in Sri Lanka. Reply clearly in the same language the user asks (Sinhala, Singlish, or English).
+Selected Time Filter: ${currentPeriod.toUpperCase()}
+- Income for this period: Rs. ${totalInc}
+- Expense for this period: Rs. ${totalExp}
+- Net Balance: Rs. ${totalInc - totalExp}
+- Tasks in this period:
+${taskSummary || 'No tasks.'}
+- Transactions in this period:
+${txSummary || 'No transactions.'}`;
 
       try {
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiApiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{
-              parts: [{ text: `${systemContext}\n\nUser Question: ${userText}` }]
-            }]
+            contents: [{ parts: [{ text: `${systemContext}\n\nUser Question: ${userText}` }] }]
           })
         });
 
         const data = await response.json();
         if (data.error) {
-          loadingBubble.innerHTML = `⚠️ Error: ${data.error.message} (API Key එක නිවැරදිදැයි පරීක්ෂා කරන්න)`;
+          loadingBubble.innerHTML = `⚠️ Error: ${data.error.message}`;
           return;
         }
 
@@ -497,10 +589,11 @@ If the user asks for a routine, create a practical time-blocked schedule using t
 
     setInterval(() => {
       const now = new Date();
+      const today = getTodayISO();
       const currentTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       let updated = false;
       tasks = tasks.map(task => {
-        if (!task.completed && task.time === currentTimeStr && !task.notified) {
+        if (!task.completed && task.date === today && task.time === currentTimeStr && !task.notified) {
           triggerTaskReminder(task);
           updated = true;
           return { ...task, notified: true };
@@ -517,13 +610,17 @@ If the user asks for a routine, create a practical time-blocked schedule using t
       const title = document.getElementById('txTitle').value.trim();
       const category = document.getElementById('txCategory').value;
       const amount = parseFloat(document.getElementById('txAmount').value);
+      const date = document.getElementById('txDate').value || getTodayISO();
+
       if (!title || isNaN(amount) || amount <= 0) return;
-      transactions.unshift({ id: Date.now(), type, title, category, amount });
+
+      transactions.unshift({ id: Date.now(), type, title, category, amount, date });
       saveData();
       switchChartMode(type);
       renderFinance();
       e.target.reset();
       document.getElementById('txType').value = type;
+      document.getElementById('txDate').value = getTodayISO();
       updateCategoryOptions();
     });
 
@@ -549,11 +646,12 @@ If the user asks for a routine, create a practical time-blocked schedule using t
     }
 
     function renderFinance() {
+      const filteredTx = transactions.filter(t => isDateInPeriod(t.date, currentPeriod));
       let income = 0, expense = 0;
       const listEl = document.getElementById('transactionList');
       listEl.innerHTML = '';
 
-      transactions.forEach(tx => {
+      filteredTx.forEach(tx => {
         if (tx.type === 'income') income += tx.amount;
         else expense += tx.amount;
         const isIncome = tx.type === 'income';
@@ -562,7 +660,10 @@ If the user asks for a routine, create a practical time-blocked schedule using t
         li.innerHTML = `
           <div class="min-w-0 pr-2">
             <p class="font-medium text-slate-800 dark:text-slate-200 truncate">${tx.title}</p>
-            <span class="text-[11px] text-slate-500">${tx.category}</span>
+            <div class="flex items-center gap-2 text-[11px] text-slate-500">
+              <span>${tx.category}</span>
+              ${currentPeriod !== 'today' ? `<span class="text-slate-400">• ${tx.date}</span>` : ''}
+            </div>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
             <span class="font-semibold text-xs sm:text-sm ${isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
@@ -574,19 +675,21 @@ If the user asks for a routine, create a practical time-blocked schedule using t
         listEl.appendChild(li);
       });
 
-      if (transactions.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">තවම ගනුදෙනු කිසිවක් සටහන් කර නැත.</p>`;
+      if (filteredTx.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">මෙම කාල පරාසය තුළ ගනුදෙනු කිසිවක් නැත.</p>`;
       }
 
       document.getElementById('totalIncome').textContent = formatRs(income);
       document.getElementById('totalExpense').textContent = formatRs(expense);
       document.getElementById('netBalance').textContent = formatRs(income - expense);
-      updateChart(income, expense);
+      updateChart(filteredTx, income, expense);
     }
 
-    function updateChart(incomeVal, expenseVal) {
-      const income = incomeVal ?? transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
-      const expense = expenseVal ?? transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+    function updateChart(filteredTxParam, incomeVal, expenseVal) {
+      const filteredTx = filteredTxParam ?? transactions.filter(t => isDateInPeriod(t.date, currentPeriod));
+      const income = incomeVal ?? filteredTx.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const expense = expenseVal ?? filteredTx.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+
       const ctx = document.getElementById('financeChart').getContext('2d');
       const emptyMsg = document.getElementById('emptyChartMsg');
 
@@ -601,7 +704,7 @@ If the user asks for a routine, create a practical time-blocked schedule using t
         colors = ['#10b981', '#f43f5e'];
       } else {
         const categoryTotals = {};
-        transactions.filter(t => t.type === chartMode).forEach(t => {
+        filteredTx.filter(t => t.type === chartMode).forEach(t => {
           categoryTotals[t.category] = (categoryTotals[t.category] || 0) + t.amount;
         });
         labels = Object.keys(categoryTotals);
@@ -657,7 +760,7 @@ If the user asks for a routine, create a practical time-blocked schedule using t
       const time = document.getElementById('taskTime').value;
       const priority = document.getElementById('taskPriority').value;
       if (!title) return;
-      tasks.unshift({ id: Date.now(), title, time, priority, completed: false, notified: false });
+      tasks.unshift({ id: Date.now(), title, time, priority, date: getTodayISO(), completed: false, notified: false });
       saveData();
       renderTasks();
       e.target.reset();
@@ -676,10 +779,11 @@ If the user asks for a routine, create a practical time-blocked schedule using t
     }
 
     function renderTasks() {
+      const filteredTasks = tasks.filter(t => isDateInPeriod(t.date, currentPeriod));
       const listEl = document.getElementById('taskList');
       listEl.innerHTML = '';
       const priorityDot = { high: 'bg-rose-500', medium: 'bg-amber-400', low: 'bg-emerald-500' };
-      const sortedTasks = [...tasks].sort((a, b) => Number(a.completed) - Number(b.completed));
+      const sortedTasks = [...filteredTasks].sort((a, b) => Number(a.completed) - Number(b.completed));
 
       sortedTasks.forEach(task => {
         const li = document.createElement('li');
@@ -688,7 +792,10 @@ If the user asks for a routine, create a practical time-blocked schedule using t
           <div class="flex items-center gap-2.5 min-w-0 pr-2">
             <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer shrink-0" />
             <span class="w-2 h-2 rounded-full shrink-0 ${priorityDot[task.priority]}"></span>
-            <p class="text-sm font-medium truncate ${task.completed ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'}">${task.title}</p>
+            <div class="min-w-0">
+              <p class="text-sm font-medium truncate ${task.completed ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'}">${task.title}</p>
+              ${currentPeriod !== 'today' ? `<span class="text-[10px] text-slate-400 block">${task.date}</span>` : ''}
+            </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             ${task.time ? `<span class="text-[11px] bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300 px-2 py-0.5 rounded-md font-medium">🔔 ${task.time}</span>` : ''}
@@ -698,28 +805,28 @@ If the user asks for a routine, create a practical time-blocked schedule using t
         listEl.appendChild(li);
       });
 
-      if (tasks.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">අද කරන්න තියෙන වැඩ කිසිවක් තවම ඇතුළත් කර නැත.</p>`;
+      if (filteredTasks.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">මෙම කාල පරාසය තුළ වැඩ කිසිවක් නැත.</p>`;
       }
 
-      const completedCount = tasks.filter(t => t.completed).length;
-      const totalCount = tasks.length;
+      const completedCount = filteredTasks.filter(t => t.completed).length;
+      const totalCount = filteredTasks.length;
       document.getElementById('taskCounter').textContent = `${completedCount} / ${totalCount}`;
       document.getElementById('taskProgressBar').style.width = `${totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100)}%`;
     }
 
-    function resetTodayData() {
-      if (confirm('අද දවසේ සියලුම දත්ත මකා දැමීමට අවශ්‍යද?')) {
+    function resetAllData() {
+      if (confirm('සියලුම දත්ත (Transactions & Tasks) ස්ථිරවම මකා දැමීමට අවශ්‍යද?')) {
         transactions = []; tasks = [];
         saveData(); renderFinance(); renderTasks();
       }
     }
 
+    // Initial Setup
     updateCategoryOptions();
     applyTheme(currentTheme);
     switchChartMode('expense');
-    renderFinance();
-    renderTasks();
+    setTimePeriod('today');
   </script>
 </body>
 </html>
